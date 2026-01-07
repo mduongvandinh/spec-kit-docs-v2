@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Spec-Kit Expert Panel - 5 Chuyên Gia Phân Tích</title>
+  <meta name="description" content="Cuộc thảo luận giữa 5 chuyên gia AI về Spec-Kit của GitHub - Hướng dẫn cho mọi vai trò trong dự án">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="Spec-Kit, GitHub, AI, Spec-Driven Development, BA, QA, QC, PM, PO, Developer">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+
+  <!-- Theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple.css">
+
+  <!-- Custom styles -->
+  <style>
+    :root {
+      --theme-color: #10b981;
+      --sidebar-width: 300px;
+      --sidebar-nav-link-color: #374151;
+      --sidebar-nav-link-color--hover: #10b981;
+      --sidebar-nav-link-color--active: #10b981;
+      --sidebar-nav-link-font-weight--active: 600;
+      --sidebar-nav-link-background-color--active: #d1fae5;
+      --sidebar-background: #fafafa;
+      --base-font-size: 16px;
+      --cover-background-color: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+    }
+
+    /* Vietnamese font support */
+    body {
+      font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    }
+
+    /* Sidebar improvements */
+    .sidebar {
+      background: #fafafa !important;
+    }
+
+    .sidebar-nav a {
+      color: #374151 !important;
+      font-weight: 500;
+    }
+
+    .sidebar-nav a:hover {
+      color: #10b981 !important;
+    }
+
+    .sidebar-nav li.active > a {
+      color: #10b981 !important;
+      font-weight: 600 !important;
+      background: #d1fae5 !important;
+      border-left: 3px solid #10b981 !important;
+      padding-left: 12px !important;
+      border-radius: 0 8px 8px 0 !important;
+    }
+
+    .sidebar-nav > ul > li > a {
+      font-weight: 600 !important;
+      color: #1f2937 !important;
+    }
+
+    /* App name in sidebar */
+    .app-name-link {
+      color: #10b981 !important;
+      font-weight: 700 !important;
+    }
+
+    /* Cover page styling */
+    .cover {
+      background: linear-gradient(135deg, #064e3b 0%, #10b981 50%, #34d399 100%) !important;
+    }
+
+    .cover h1 {
+      font-size: 2.8rem !important;
+    }
+
+    /* Expert badges */
+    .expert-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin: 2px;
+    }
+
+    .expert-architect { background: #ede9fe; color: #5b21b6; }
+    .expert-ai { background: #cffafe; color: #0e7490; }
+    .expert-devops { background: #dcfce7; color: #166534; }
+    .expert-ba { background: #fef3c7; color: #92400e; }
+    .expert-qa { background: #fee2e2; color: #991b1b; }
+
+    /* Code block improvements */
+    .markdown-section pre {
+      border-radius: 12px;
+      padding: 20px;
+      background: #1f2937 !important;
+    }
+
+    .markdown-section pre code {
+      color: #e5e7eb !important;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .markdown-section code {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    .markdown-section pre code {
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Table improvements */
+    .markdown-section table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .markdown-section table th {
+      background: #d1fae5;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .markdown-section table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .markdown-section table tr:hover {
+      background: #f0fdf4;
+    }
+
+    /* Alert boxes */
+    .tip, .warn, .attention, .info {
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .tip { background: #d1fae5; border-left: 4px solid #10b981; }
+    .warn { background: #fef3c7; border-left: 4px solid #f59e0b; }
+    .attention { background: #fee2e2; border-left: 4px solid #ef4444; }
+    .info { background: #dbeafe; border-left: 4px solid #3b82f6; }
+
+    /* Quote styling for expert comments */
+    .markdown-section blockquote {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-left: 4px solid #10b981;
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    .markdown-section blockquote p {
+      margin: 0;
+    }
+
+    /* Quick links */
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #d1fae5;
+      border-radius: 25px;
+      text-decoration: none;
+      color: #065f46;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .quick-links a:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    /* Role cards */
+    .role-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb;
+      transition: all 0.3s ease;
+      margin: 16px 0;
+    }
+
+    .role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+    }
+
+    .role-card.pm { border-top: 4px solid #8b5cf6; }
+    .role-card.po { border-top: 4px solid #06b6d4; }
+    .role-card.ba { border-top: 4px solid #f59e0b; }
+    .role-card.dev { border-top: 4px solid #10b981; }
+    .role-card.qa { border-top: 4px solid #ef4444; }
+    .role-card.qc { border-top: 4px solid #ec4899; }
+    .role-card.tech-lead { border-top: 4px solid #3b82f6; }
+    .role-card.architect { border-top: 4px solid #6366f1; }
+
+    /* Diagram boxes */
+    .diagram-box {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    /* Mobile improvements */
+    @media (max-width: 768px) {
+      :root {
+        --sidebar-width: 260px;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .markdown-section > * {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Navigation arrows */
+    .nav-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .nav-links a {
+      padding: 12px 20px;
+      background: #d1fae5;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #065f46;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: #10b981;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div style="text-align: center; padding: 100px 20px;">
+      <div style="font-size: 60px; margin-bottom: 20px;">📋</div>
+      <h2>Dang tai Spec-Kit Panel...</h2>
+      <p style="color: #64748b;">Vui long doi trong giay lat</p>
+    </div>
+  </div>
+
+  <script>
+    window.$docsify = {
+      name: '📋 Spec-Kit Expert Panel',
+      nameLink: '#/',
+      repo: 'https://github.com/github/spec-kit',
+
+      // Load sidebar
+      loadSidebar: true,
+
+      // Cover page
+      coverpage: true,
+      onlyCover: false,
+
+      // Auto header
+      autoHeader: true,
+
+      // Sub max level for sidebar
+      subMaxLevel: 2,
+
+      // Search plugin
+      search: {
+        placeholder: 'Tim kiem...',
+        noData: 'Khong tim thay ket qua!',
+        depth: 4,
+      },
+
+      // Auto scroll to top
+      auto2top: true,
+
+      // Max level in TOC
+      maxLevel: 4,
+
+      // Theme color
+      themeColor: '#10b981',
+
+      // Tabs plugin
+      tabs: {
+        persist: true,
+        sync: true,
+        theme: 'classic',
+      },
+
+      // Pagination
+      pagination: {
+        previousText: '← Trang truoc',
+        nextText: 'Trang tiep →',
+        crossChapter: true,
+        crossChapterText: true,
+      },
+
+      // Copy code
+      copyCode: {
+        buttonText: 'Sao chep',
+        errorText: 'Loi!',
+        successText: 'Da sao chep!'
+      },
+
+      // Format updated
+      formatUpdated: '{DD}/{MM}/{YYYY}',
+
+      // Markdown config
+      markdown: {
+        smartypants: true,
+      },
+
+      // Plugins config
+      plugins: [
+        function(hook, vm) {
+          hook.beforeEach(function(content) {
+            return content + '\n\n---\n\n<div style="text-align: center; padding: 20px 0;">' +
+              '<p style="color: #94a3b8; font-size: 0.85rem;">Spec-Kit Expert Panel | GitHub Spec-Kit | January 2026</p>' +
+              '<p style="color: #64748b; font-size: 0.8rem; margin-top: 12px;">' +
+                '🤝 Đóng góp xây dựng: <a href="https://www.facebook.com/m.duongvandinh" target="_blank" style="color: #10b981; text-decoration: none; font-weight: 500;">Dương Văn Định</a> ' +
+                '× <span style="background: linear-gradient(135deg, #d97706, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;">Claude Opus 4.5</span>' +
+              '</p>' +
+            '</div>';
+          });
+        }
+      ]
+    }
+  </script>
+
+  <!-- Docsify core -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+
+  <!-- Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-tabs@1"></script>
+
+  <!-- Syntax highlighting -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-javascript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-typescript.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-markdown.min.js"></script>
+
+  <!-- Emoji plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/emoji.min.js"></script>
+
+  <!-- Zoom image -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+</body>
+</html>
